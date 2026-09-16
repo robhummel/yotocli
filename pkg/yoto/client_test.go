@@ -3,6 +3,7 @@ package yoto
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
@@ -270,5 +271,54 @@ func TestGetUserIcons(t *testing.T) {
 	}
 	if icons[0].DisplayIconID != "user-icon-1" {
 		t.Errorf("Expected DisplayIconID 'user-icon-1', got %s", icons[0].DisplayIconID)
+	}
+}
+
+func TestUploadIcon(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != "POST" {
+			t.Errorf("Expected POST, got %s", r.Method)
+		}
+		if r.URL.Path != "/media/displayIcons/user/me/upload" {
+			t.Errorf("Expected path /media/displayIcons/user/me/upload, got %s", r.URL.Path)
+		}
+		if r.Header.Get("Content-Type") != "image/png" {
+			t.Errorf("Expected Content-Type image/png, got %s", r.Header.Get("Content-Type"))
+		}
+		if r.URL.Query().Get("autoConvert") != "true" {
+			t.Errorf("Expected autoConvert=true, got %s", r.URL.Query().Get("autoConvert"))
+		}
+		body, _ := io.ReadAll(r.Body)
+		if string(body) != "fake-image-data" {
+			t.Errorf("Expected body 'fake-image-data', got %q", string(body))
+		}
+
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintln(w, `{
+			"displayIcon": {
+				"displayIconId": "disp-123",
+				"mediaId": "media-hash-456"
+			}
+		}`)
+	}))
+	defer server.Close()
+
+	client := NewClient("fake-token", "fake-client-id")
+	client.SetBaseURL(server.URL)
+
+	tmpFile, err := os.CreateTemp("", "test-icon-*.png")
+	if err != nil {
+		t.Fatalf("Failed to create temp file: %v", err)
+	}
+	defer os.Remove(tmpFile.Name())
+	tmpFile.WriteString("fake-image-data")
+	tmpFile.Close()
+
+	id, err := client.UploadIcon(tmpFile.Name())
+	if err != nil {
+		t.Fatalf("UploadIcon failed: %v", err)
+	}
+	if id != "media-hash-456" {
+		t.Errorf("Expected uploaded mediaId 'media-hash-456', got %s", id)
 	}
 }

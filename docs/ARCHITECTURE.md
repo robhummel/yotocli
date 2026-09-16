@@ -86,3 +86,10 @@ The icon subsystem (`internal/actions/`) provides unified searching, caching, an
 - **Terminal Rendering**:
   - 16×16 preview generated via Unicode half-blocks (`▀` and `▄`) and 24-bit truecolor ANSI escape sequences, automatically scaling non-16×16 images (e.g. 32×32 or 128×128) down to 16×16.
 
+## 6. Interactive Card Editor & TUI (`internal/tui`)
+
+The interactive editor (`yoto editor` or `yoto icon picker`) provides a full-screen terminal UI built with [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Lip Gloss](https://github.com/charmbracelet/lipgloss):
+- **Track Management**: Visual navigation through card chapters/tracks, inline title editing, drag/drop-style reordering with automatic metadata recalculation, and track deletion.
+- **Unified Icon Search & Grid Preview**: Triggering an icon change automatically extracts keywords from the track title, queries all icon providers concurrently in the background, displays results in an adaptive responsive grid with truecolor half-block previews, and uploads/attaches chosen icons with SHA-256 deduplication.
+
+

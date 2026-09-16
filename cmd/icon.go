@@ -32,7 +32,17 @@ var uploadIconCmd = &cobra.Command{
 	},
 }
 
+var pickerIconCmd = &cobra.Command{
+	Use:   "picker [card-name-or-id]",
+	Short: "Interactive TUI editor and icon picker for card tracks",
+	Args:  cobra.MaximumNArgs(1),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return editorCmd.RunE(cmd, args)
+	},
+}
+
 func init() {
 	iconCmd.AddCommand(uploadIconCmd)
+	iconCmd.AddCommand(pickerIconCmd)
 	rootCmd.AddCommand(iconCmd)
 }

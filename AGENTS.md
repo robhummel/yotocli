@@ -77,6 +77,7 @@ yotocli/
 │   ├── config/         # Viper configuration manager (~/.config/yotocli/config.yaml)
 │   ├── processing/     # Audio extraction and external downloader (yt-dlp)
 │   ├── tools/          # Code generation tools (gennoto for Noto Emoji indexing)
+│   ├── tui/            # Bubble Tea terminal user interfaces (interactive card editor)
 │   └── utils/          # Filename sanitization, index parsing, track/card finders
 ├── docs/               # Architecture documents and notes
 ├── AGENTS.md           # Instructions for AI agents and human contributors

@@ -8,3 +8,13 @@ import "embed"
 //
 //go:embed images/*.png
 var FS embed.FS
+
+// FindEmoji looks up a Noto Emoji entry by its ID.
+func FindEmoji(id string) (NotoEmojiEntry, bool) {
+	for _, e := range AllEmojis {
+		if e.ID == id {
+			return e, true
+		}
+	}
+	return NotoEmojiEntry{}, false
+}

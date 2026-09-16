@@ -43,6 +43,11 @@ func GetDefaultIconCache() (*IconCache, error) {
 	return defaultCache, initErr
 }
 
+// BaseDir returns the root cache directory path.
+func (c *IconCache) BaseDir() string {
+	return c.baseDir
+}
+
 // NewIconCache creates an IconCache with the specified root directory and indexes existing files across all providers.
 func NewIconCache(baseDir string) (*IconCache, error) {
 	if err := os.MkdirAll(baseDir, 0755); err != nil {

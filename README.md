@@ -213,6 +213,27 @@ yoto icon search lion tiger bear
 yoto icon upload ./my-icon.png
 ```
 
+### 11. Interactive Card Editor & Icon Picker
+Launch an interactive Bubble Tea terminal UI to manage a card:
+
+```bash
+# Open interactive card editor
+yoto editor "Arthur Podcast"
+
+# Or using the icon picker alias
+yoto icon picker "Arthur Podcast"
+```
+
+**Keyboard Shortcuts in Editor:**
+- `↑` / `↓` / `k` / `j`: Navigate track list
+- `i` or `Enter`: Search and pick an icon for the selected track (automatically searches using keywords from the track title, displays results in a live 16×16 grid, allows custom search queries with `Ctrl+R`)
+- `t`: Edit track title
+- `m`: Move track position up/down
+- `d` / `x`: Delete track
+- `s`: Save changes to Yoto
+- `q`: Quit editor
+
+
 ## Configuration
 Configuration is stored in `~/.config/yotocli/config.yaml`.
 

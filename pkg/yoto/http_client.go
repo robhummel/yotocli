@@ -88,13 +88,26 @@ func (c *HTTPClient) DeleteCard(id string) error {
 }
 
 func (c *HTTPClient) UploadIcon(path string) (string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", fmt.Errorf("failed to read icon file %s: %w", path, err)
+	}
+
 	var result struct {
+		DisplayIcon struct {
+			DisplayIconID string `json:"displayIconId"`
+			MediaID       string `json:"mediaId"`
+		} `json:"displayIcon"`
 		ID string `json:"id"`
 	}
 
 	resp, err := c.http.R().
-		SetFile("file", path).
-		SetFormData(map[string]string{"autoConvert": "true"}).
+		SetQueryParams(map[string]string{
+			"autoConvert": "true",
+			"filename":    "icon.png",
+		}).
+		SetHeader("Content-Type", "image/png").
+		SetBody(data).
 		SetResult(&result).
 		Post("/media/displayIcons/user/me/upload")
 
@@ -105,6 +118,12 @@ func (c *HTTPClient) UploadIcon(path string) (string, error) {
 		return "", fmt.Errorf("api error: %s", resp.String())
 	}
 
+	if result.DisplayIcon.MediaID != "" {
+		return result.DisplayIcon.MediaID, nil
+	}
+	if result.DisplayIcon.DisplayIconID != "" {
+		return result.DisplayIcon.DisplayIconID, nil
+	}
 	return result.ID, nil
 }
 
