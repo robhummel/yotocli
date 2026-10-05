@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log/slog"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/vgaro/yotocli/internal/utils"
@@ -346,5 +347,15 @@ func trackTitle(title string, filePath string) string {
 	if strings.TrimSpace(title) != "" {
 		return title
 	}
-	return strings.TrimSuffix(filepath.Base(filePath), filepath.Ext(filePath))
+	name := strings.TrimSuffix(filepath.Base(filePath), filepath.Ext(filePath))
+	// Local patch: a leading "01 - " only sets the upload order (files are
+	// sorted by name), so leave it off the title shown on the player.
+	if stripped := orderPrefix.ReplaceAllString(name, ""); stripped != "" {
+		return stripped
+	}
+	return name
 }
+
+// orderPrefix matches a track number used for ordering: digits followed by a
+// separator ("01 - ", "2. ", "003_"). A bare number like "1984" is kept.
+var orderPrefix = regexp.MustCompile(`^\d+\s*[-._)]\s*`)

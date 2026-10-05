@@ -47,6 +47,26 @@ func TestTrackTitle(t *testing.T) {
 			filePath: "/home/me/audio/track.part.mp3",
 			want:     "track.part",
 		},
+		{
+			name:     "order prefix is dropped from the file name",
+			filePath: "/home/me/audio/01 - The Hobbit - Chapter 1.mp3",
+			want:     "The Hobbit - Chapter 1",
+		},
+		{
+			name:     "order prefix with a dot and no spaces",
+			filePath: "/home/me/audio/2.Second.mp3",
+			want:     "Second",
+		},
+		{
+			name:     "a title that is only a number is kept",
+			filePath: "/home/me/audio/1984.mp3",
+			want:     "1984",
+		},
+		{
+			name:     "a name that is only a prefix is kept",
+			filePath: "/home/me/audio/01 - .mp3",
+			want:     "01 - ",
+		},
 	}
 
 	for _, tt := range tests {
